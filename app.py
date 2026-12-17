@@ -1,6 +1,7 @@
 
-import sqlite3
 import os
+import psycopg
+from psycopg.rows import dict_row
 
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -19,17 +20,14 @@ client = genai.Client(api_key=api_key) if api_key else None
 
 def get_db_connection():
 
-    db_path = os.path.join(
-        os.path.dirname(os.path.abspath(__file__)),
-        "database",
-        "thirukkural.db"
+    database_url = os.getenv("DATABASE_URL")
+
+    connection = psycopg.connect(
+        database_url,
+        row_factory=dict_row
     )
 
-    connection = sqlite3.connect(db_path)
-    connection.row_factory = sqlite3.Row
-
     return connection
-
 
 @app.route("/")
 def home():
@@ -64,14 +62,14 @@ def register():
         try:
             connection.execute("""
                 INSERT INTO users (username, email, password_hash)
-                VALUES (?, ?, ?)
+                VALUES (%s, %s, %s)
             """, (username, email, password_hash))
 
             connection.commit()
 
             return redirect(url_for("login"))
 
-        except sqlite3.IntegrityError:
+        except psycopg.IntegrityError:
             return render_template(
                 "register.html",
                 error="This email is already registered. Please sign in."
@@ -93,7 +91,7 @@ def login():
         connection = get_db_connection()
 
         user = connection.execute(
-            "SELECT * FROM users WHERE email = ?",
+            "SELECT * FROM users WHERE email = %s",
             (email,)
         ).fetchone()
 
@@ -132,13 +130,13 @@ def add_favorite(number):
 
         favorite = connection.execute("""
             SELECT 1 FROM favorite_kurals
-            WHERE user_id = ? AND kural_number = ?
+            WHERE user_id = %s AND kural_number = %s
         """, (user_id, number)).fetchone()
 
         if favorite:
             connection.execute("""
                 DELETE FROM favorite_kurals
-                WHERE user_id = ? AND kural_number = ?
+                WHERE user_id = %s AND kural_number = %s
             """, (user_id, number))
 
             connection.commit()
@@ -151,7 +149,7 @@ def add_favorite(number):
         else:
             connection.execute("""
                 INSERT INTO favorite_kurals (user_id, kural_number)
-                VALUES (?, ?)
+                VALUES (%s, %s)
             """, (user_id, number))
 
             connection.commit()
@@ -178,14 +176,14 @@ def my_favorites():
             FROM favorite_kurals
             JOIN kurals
             ON favorite_kurals.kural_number = kurals.number
-            WHERE favorite_kurals.user_id = ?
+            WHERE favorite_kurals.user_id = %s
             ORDER BY favorite_kurals.saved_at DESC
         """, (session["user_id"],)).fetchall()
 
         stories = connection.execute("""
             SELECT *
             FROM saved_stories
-            WHERE user_id = ?
+            WHERE user_id = %s
             ORDER BY created_at DESC
         """, (session["user_id"],)).fetchall()
 
@@ -208,7 +206,7 @@ def my_favorites():
         FROM favorite_kurals
         JOIN kurals
         ON favorite_kurals.kural_number = kurals.number
-        WHERE favorite_kurals.user_id = ?
+        WHERE favorite_kurals.user_id = %s
         ORDER BY favorite_kurals.saved_at DESC
     """, (session["user_id"],)).fetchall()
 
@@ -231,7 +229,7 @@ def my_stories():
         stories = connection.execute("""
             SELECT *
             FROM saved_stories
-            WHERE user_id = ?
+            WHERE user_id = %s
             ORDER BY created_at DESC
         """, (session["user_id"],)).fetchall()
 
@@ -254,7 +252,7 @@ def remove_favorite(number):
 
     connection.execute("""
         DELETE FROM favorite_kurals
-        WHERE user_id = ? AND kural_number = ?
+        WHERE user_id = %s AND kural_number = %s
     """, (session["user_id"], number))
 
     connection.commit()
@@ -284,7 +282,7 @@ def save_story():
         connection.execute("""
             INSERT INTO saved_stories
             (user_id, kural_number, language, story_type, story_text)
-            VALUES (?, ?, ?, ?, ?)
+            VALUES (%s, %s, %s, %s, %s)
         """, (
             session["user_id"],
             number,
@@ -313,7 +311,7 @@ def remove_story(story_id):
     try:
         connection.execute("""
             DELETE FROM saved_stories
-            WHERE id = ? AND user_id = ?
+            WHERE id = %s AND user_id = %s
         """, (story_id, session["user_id"]))
 
         connection.commit()
@@ -329,7 +327,7 @@ def get_kural(number):
     connection = get_db_connection()
 
     kural = connection.execute(
-        "SELECT * FROM kurals WHERE number = ?", (number,)
+        "SELECT * FROM kurals WHERE number = %s", (number,)
     ).fetchone()
 
     if kural is None:
@@ -343,7 +341,7 @@ def get_kural(number):
     if user_id:
         favorite = connection.execute("""
             SELECT 1 FROM favorite_kurals
-            WHERE user_id = ? AND kural_number = ?
+            WHERE user_id = %s AND kural_number = %s
         """, (user_id, number)).fetchone()
 
         kural_data["is_favorite"] = favorite is not None
@@ -394,7 +392,7 @@ def get_chapter_kurals(start_number):
     kurals = connection.execute("""
         SELECT *
         FROM kurals
-        WHERE number BETWEEN ? AND ?
+        WHERE number BETWEEN %s AND %s
         ORDER BY number
     """, (start_number, start_number + 9)).fetchall()
 
@@ -413,7 +411,7 @@ def get_chapter_kurals(start_number):
         if user_id:
             favorite = connection.execute("""
                 SELECT 1 FROM favorite_kurals
-                WHERE user_id = ? AND kural_number = ?
+                WHERE user_id = %s AND kural_number = %s
             """, (user_id, kural_data["number"])).fetchone()
 
             kural_data["is_favorite"] = favorite is not None
@@ -442,7 +440,7 @@ def generate_story():
     connection = get_db_connection()
 
     kural = connection.execute(
-        "SELECT * FROM kurals WHERE number = ?", (number,)
+        "SELECT * FROM kurals WHERE number = %s", (number,)
     ).fetchone()
 
     connection.close()
