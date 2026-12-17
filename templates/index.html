@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Thirukkural Stories | Timeless Wisdom, Endless Stories</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    
+ 
+<header class="navbar">
+
+    <a href="#home" class="logo">
+        <span class="logo-tamil">திருக்குறள் கதைகள்</span>
+        <small class="logo-english">THIRUKKURAL STORIES</small>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+
+        <a href="#home">Home</a>
+        <a href="#explore">Explore Kurals</a>
+        <a href="/my-favorites">My Library</a>
+        <a href="#about">About</a>
+
+        {% if session.get("user_id") %}
+            <span class="nav-user">
+                Welcome, {{ session.get("username") }}
+            </span>
+            <a href="/logout" class="nav-account">Logout</a>
+        {% else %}
+            <a href="/login" class="nav-account">Sign In</a>
+            <a href="/register" class="nav-register">Register</a>
+        {% endif %}
+
+    </nav>
+
+</header>
+
+
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">ANCIENT WISDOM · MODERN STORYTELLING</span>
+
+            <h1>
+                Timeless Wisdom.<br>
+                <span>Endless Stories.</span>
+            </h1>
+
+            <p>
+                Discover the timeless teachings of Thirukkural.
+                Explore 1,330 verses and transform their wisdom
+                into meaningful stories with the power of AI.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#explore" class="primary-btn">
+                    Explore Thirukkural →
+                </a>
+
+                <a href="#thirukkural" class="secondary-btn">
+                    Discover Its Wisdom
+                </a>
+
+            </div>
+
+            <div class="hero-stats">
+
+                <div>
+                    <h3>1,330</h3>
+                    <span>Kurals</span>
+                </div>
+
+                <div>
+                    <h3>133</h3>
+                    <span>Chapters</span>
+                </div>
+
+                <div>
+                    <h3>3</h3>
+                    <span>Divisions</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-decoration">
+            <div class="hero-image-placeholder">
+                <span>திருக்குறள்</span>
+                <p>வாழ்வியல் நெறி</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro-section">
+
+        <span class="eyebrow">A TREASURE OF TAMIL LITERATURE</span>
+
+        <h2>Wisdom That Lives Through Generations</h2>
+
+        <p>
+            Written centuries ago, Thirukkural continues to inspire
+            people through its teachings about virtue, society,
+            relationships and human life.
+        </p>
+
+        <p>
+            We bring these timeless verses into a new experience
+            through stories, languages and interactive exploration.
+        </p>
+
+    </section>
+
+
+    <!-- EXPLORE SECTION -->
+
+    <section class="explore-section" id="explore">
+
+        <span class="eyebrow">DISCOVER THE 1,330 VERSES</span>
+
+        <h2>Explore Thirukkural</h2>
+
+        <p class="section-description">
+            Every chapter holds a lesson. Every verse has a meaning.
+            Begin your journey through ancient Tamil wisdom.
+        </p>
+
+        
+<div class="division-cards">
+
+    <div class="division-card" onclick="filterChapters(1, 38, this)">
+        <span>01</span>
+        <h3>அறத்துப்பால்</h3>
+        <h4>Arathuppaal</h4>
+        <p>Virtue and Righteousness</p>
+        <strong>38 Chapters</strong>
+    </div>
+
+    <div class="division-card" onclick="filterChapters(39, 108, this)">
+        <span>02</span>
+        <h3>பொருட்பால்</h3>
+        <h4>Porutpaal</h4>
+        <p>Wealth and Society</p>
+        <strong>70 Chapters</strong>
+    </div>
+
+    <div class="division-card" onclick="filterChapters(109, 133, this)">
+        <span>03</span>
+        <h3>காமத்துப்பால்</h3>
+        <h4>Kaamathuppaal</h4>
+        <p>Love and Relationships</p>
+        <strong>25 Chapters</strong>
+    </div>
+
+</div>
+
+
+        
+
+
+
+        <!-- EXISTING KURAL EXPLORER -->
+
+        <div class="kural-explorer">
+
+            <span class="eyebrow">FIND YOUR KURAL</span>
+
+            <h2>Discover a Verse</h2>
+
+            <p>
+                Enter any Kural number to explore its original
+                Tamil verse, translation and meaning.
+            </p>
+
+            <div class="search-box">
+
+                <input
+                    type="number"
+                    id="kuralNumber"
+                    min="1"
+                    max="1330"
+                    placeholder="Enter Kural number (1–1330)"
+                >
+
+                <button onclick="exploreKural()">
+                    Explore Kural →
+                </button>
+
+            </div>
+
+            <div id="result"></div>
+
+
+            <!-- EXISTING STORY GENERATOR -->
+
+            <section id="storySection" style="display:none;">
+
+                <h2>Create Your Kural Story ✨</h2>
+
+                <label for="language">Choose Language</label>
+
+                <select id="language">
+                    <option value="English">English</option>
+                    <option value="Tamil">தமிழ்</option>
+                </select>
+
+                <label for="storyType">Choose Story Type</label>
+
+                <select id="storyType">
+
+                    <option value="Children's Moral Story">
+                        Children's Moral Story
+                    </option>
+
+                    <option value="College and Friendship">
+                        College and Friendship
+                    </option>
+
+                    <option value="Love and Relationships">
+                        Love and Relationships
+                    </option>
+
+                    <option value="Real-life Story">
+                        Real-life Story
+                    </option>
+
+                    <option value="Historical Fiction">
+                        Historical Fiction
+                    </option>
+
+                    <option value="Fantasy and Fiction">
+                        Fantasy and Fiction
+                    </option>
+
+                </select>
+
+                <br>
+
+                <button
+                    id="generateButton"
+                    onclick="generateStory()">
+
+                    Generate My Story ✨
+
+                </button>
+
+                <div id="storyResult"></div>
+
+            </section>
+
+        </div>
+        <div class="chapter-browser">
+
+            <h3>Explore All 133 Chapters</h3>
+
+            <p>Choose a chapter to discover its ten Kurals.</p>
+                        
+            <div class="chapter-search">
+                <input
+                    type="text"
+                    id="chapterSearch"
+                    placeholder="Search chapter by Tamil name or number..."
+                    oninput="searchChapters()"
+                >
+            </div>
+
+            <div id="chapterList" class="chapter-list">
+                Loading chapters...
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT THIRUVALLUVAR -->
+
+    <section class="author-section" id="thiruvalluvar">
+
+        <div class="author-content">
+
+            <span class="eyebrow">THE POET BEHIND THE WISDOM</span>
+
+            <h2>Meet Thiruvalluvar</h2>
+
+            <p>
+                Thiruvalluvar is traditionally regarded as the author
+                of Thirukkural, one of the most celebrated works
+                of classical Tamil literature.
+            </p>
+
+            <p>
+                His teachings explore virtue, human relationships,
+                leadership, social responsibility and the principles
+                of a meaningful life.
+            </p>
+
+            <p>
+                Although many details about his life remain uncertain,
+                his literary legacy continues to influence generations.
+            </p>
+
+        </div>
+
+        <div class="author-visual">
+            <div class="author-symbol">
+                திருவள்ளுவர்
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT THIRUKKURAL -->
+
+    <section class="about-section" id="about">
+    <span id="thirukkural"></span>
+
+        <span class="eyebrow">UNDERSTANDING THE CLASSIC</span>
+
+        <h2>About Thirukkural</h2>
+
+        <p>
+            Thirukkural is a classical Tamil literary work consisting
+            of 1,330 couplets, organized into 133 chapters.
+            Each chapter contains 10 couplets.
+        </p>
+
+        <div class="about-cards">
+
+            <div>
+                <h3>அறம்</h3>
+                <h4>Virtue</h4>
+                <p>
+                    Teachings about morality, kindness,
+                    righteousness and personal conduct.
+                </p>
+            </div>
+
+            <div>
+                <h3>பொருள்</h3>
+                <h4>Wealth</h4>
+                <p>
+                    Teachings about leadership, society,
+                    administration and responsible living.
+                </p>
+            </div>
+
+            <div>
+                <h3>இன்பம்</h3>
+                <h4>Love</h4>
+                <p>
+                    Teachings about love, affection
+                    and human relationships.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+<!-- AI STORY PROMOTION SECTION -->
+
+<section id="story-promo" class="story-promo-section">
+
+    <span class="eyebrow">ANCIENT WISDOM, REIMAGINED</span>
+
+    <h2>Every Kural Has a Story to Tell.</h2>
+
+    <p>
+        Choose a verse, select your favourite story style
+        and let AI transform its timeless meaning
+        into an original story.
+    </p>
+
+    <a href="#explore" class="primary-btn">
+        Create Your Story →
+    </a>
+
+</section>
+
+
+    <!-- FOOTER -->
+
+<footer class="site-footer">
+
+<div class="developer-credit">
+
+    <p>Designed & Developed with ❤️ by</p>
+
+    <h3>Dhivyadharshini Velmurugan</h3>
+
+    <span>
+        Software Developer
+    </span>
+
+    <p class="tech-stack">
+        Python · Flask · JavaScript · SQLite · Gemini API
+    </p>
+
+    <div class="developer-links">
+
+        <a href="https://github.com/vdd-19"
+           target="_blank"
+           rel="noopener noreferrer">
+            GitHub ↗
+        </a>
+
+        <a href="https://www.linkedin.com/in/dhivya-dharshini-v-2431332a5"
+           target="_blank"
+           rel="noopener noreferrer">
+            LinkedIn ↗
+        </a>
+
+    </div>
+
+</div>
+
+<p class="copyright">
+    © 2026 Thirukkural Stories. All rights reserved.
+</p>
+
+</footer>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Environment variables and secrets
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Database backups
+*_backup.db
+*.sqlite3-journal
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local database files
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Original downloaded dataset repository
+thirukkural-dataset/

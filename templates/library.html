@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Library | Thirukkural Stories</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="library-page">
+
+    <header>
+        <h1>My Library ❤️</h1>
+        <p>Your collection of favourite Thirukkural verses</p>
+        <a href="/">Back to Home</a>
+    </header>
+
+   
+<main class="library-container">
+
+    <!-- Favourite Kurals -->
+    <section>
+        <h2>My Favourite Kurals ❤️</h2>
+
+        {% if favorites %}
+
+            {% for kural in favorites %}
+
+                <div class="chapter-kural">
+                    <h3>Kural {{ kural.number }}</h3>
+
+                    <h4>{{ kural.kural_tamil }}</h4>
+
+                    <p>
+                        <strong>English:</strong>
+                        {{ kural.translation or "Not available" }}
+                    </p>
+
+                    <p>{{ kural.explanation or "" }}</p>
+
+                    <form action="/remove-favorite/{{ kural.number }}" method="POST">
+                        <button type="submit">Remove from Favorites ✕</button>
+                    </form>
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>You haven't saved any favourite Kurals yet.</p>
+
+        {% endif %}
+    </section>
+
+
+
+<!-- Saved AI Stories -->
+<section>
+    <h2>My Saved Stories ✨</h2>
+
+    {% if stories %}
+
+        {% for story in stories %}
+
+            <details class="saved-story-card">
+
+                <summary>
+                    <div class="saved-story-info">
+
+                        <h3>Kural {{ story.kural_number }}</h3>
+
+                        <p>
+                            {{ story.language }} |
+                            {{ story.story_type }}
+                        </p>
+
+                        <p class="story-preview">
+                            {{ story.story_text[:130] }}...
+                        </p>
+
+                    </div>
+                </summary>
+
+                <div class="saved-story-content">
+
+                    <div class="generated-story">
+                        {{ story.story_text }}
+                    </div>
+
+                    <form
+                        action="/remove-story/{{ story.id }}"
+                        method="POST"
+                        onsubmit="return confirm('Are you sure you want to remove this story?');">
+
+                        <button type="submit">
+                            Remove Story ✕
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </details>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You haven't saved any AI stories yet.</p>
+
+    {% endif %}
+</section>
+
+
+</main>
+
+
+</body>
+</html>

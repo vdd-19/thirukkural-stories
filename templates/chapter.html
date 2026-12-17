@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter | Thirukkural Stories</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="chapter-page-body">
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="/" class="logo">
+            <span>திருக்குறள் கதைகள்</span>
+            <small>THIRUKKURAL STORIES</small>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#explore">Explore Kurals</a>
+        </nav>
+    </header>
+
+    <main class="chapter-page">
+
+        <!-- Chapter Heading -->
+        <a href="/#explore" class="back-button">
+            ← Back to Chapters
+        </a>
+
+        <section class="chapter-heading">
+            <span class="chapter-eyebrow">EXPLORE THE THIRUKKURAL</span>
+
+            <h1 id="chapterTitle">Loading Chapter...</h1>
+
+            <p>
+                Discover timeless wisdom, one Kural at a time.
+            </p>
+        </section>
+
+        <!-- Kural List -->
+        <section class="chapter-list-section">
+            <div id="chapterKuralList">
+                Loading Kurals...
+            </div>
+        </section>
+
+        <input type="hidden" id="kuralNumber">
+
+        <!-- Story Generator -->
+        <section id="storySection" class="chapter-story-section"
+                 style="display:none;">
+
+            <span class="chapter-eyebrow">WISDOM INTO STORIES</span>
+
+            <h2>Create Your Kural Story ✨</h2>
+
+            <p class="story-section-description">
+                Choose your preferred language and story style.
+                Let the wisdom of this Kural inspire a new story.
+            </p>
+
+            <div class="story-form-group">
+                <label for="language">Choose Language</label>
+
+                <select id="language">
+                    <option value="English">English</option>
+                    <option value="Tamil">தமிழ்</option>
+                </select>
+            </div>
+
+            <div class="story-form-group">
+                <label for="storyType">Choose Story Type</label>
+
+                <select id="storyType">
+                    <option value="Children's Moral Story">Children's Moral Story</option>
+                    <option value="College and Friendship">College and Friendship</option>
+                    <option value="Love and Relationships">Love and Relationships</option>
+                    <option value="Real-life Story">Real-life Story</option>
+                    <option value="Historical Fiction">Historical Fiction</option>
+                    <option value="Fantasy and Fiction">Fantasy and Fiction</option>
+                </select>
+            </div>
+
+            <button id="generateButton"
+                    class="chapter-generate-button"
+                    onclick="generateStory()">
+                Generate My Story ✨
+            </button>
+
+            <div id="storyResult"></div>
+
+        </section>
+
+    </main>
+
+    <script>
+    async function loadChapter() {
+
+        const kuralList = document.getElementById("chapterKuralList");
+        const chapterTitle = document.getElementById("chapterTitle");
+
+        try {
+
+            const response = await fetch("/chapter/{{ start_number }}");
+
+            if (!response.ok) {
+                throw new Error("Unable to load Kurals");
+            }
+
+            const kurals = await response.json();
+
+            chapterTitle.textContent = kurals[0].chapter_tamil;
+
+
+kuralList.innerHTML = kurals.map(kural => `
+    <div class="chapter-kural">
+
+        <span class="kural-number">
+            KURAL ${kural.number}
+        </span>
+
+        <h3>${kural.kural_tamil}</h3>
+
+        <p class="kural-translation">
+            <b>English Meaning</b>
+            <span>${kural.translation || "Not available"}</span>
+        </p>
+
+        <div class="kural-actions">
+
+            <button class="kural-story-button"
+                    onclick="selectKural(${kural.number})">
+                Generate Story ✨
+            </button>
+
+            {% if session.get("user_id") %}
+    ${
+        kural.is_favorite
+        ? `<button class="kural-favorite-button saved"
+                   data-kural-number="${kural.number}"
+                   onclick="addFavorite(${kural.number})">
+               ♥ Remove from Favorites
+           </button>`
+        : `<button class="kural-favorite-button"
+                   data-kural-number="${kural.number}"
+                   onclick="addFavorite(${kural.number})">
+               ♡ Add to Favorites
+           </button>`
+    }
+{% else %}
+    <a class="kural-login-link" href="/login">
+        Sign in to save ❤️
+    </a>
+{% endif %}
+        </div>
+    </div>
+`).join("");
+
+
+        } catch (error) {
+
+            kuralList.innerHTML = "Unable to load Kurals.";
+            console.error(error);
+
+        }
+    }
+
+    loadChapter();
+
+    function selectKural(number) {
+
+        document.getElementById("kuralNumber").value = number;
+
+        document.getElementById("storySection").style.display = "block";
+
+        document.getElementById("storyResult").innerHTML = "";
+
+        document.getElementById("storySection").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+    </script>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

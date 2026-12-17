@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Thirukkural Stories</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="register-page">
+
+    <header class="register-header">
+        <h1>திருக்குறள் கதைகள்</h1>
+        <p>THIRUKKURAL STORIES</p>
+    </header>
+
+    <main class="register-container">
+
+        <div class="register-card">
+
+            <span class="register-eyebrow">BEGIN YOUR JOURNEY</span>
+
+            <h2>Create Your Account</h2>
+             
+            {% if error %}
+                <div class="form-error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <p class="register-description">
+                Discover ancient Tamil wisdom and transform it
+                into meaningful stories.
+            </p>
+
+            <form action="/register" method="POST">
+
+                <div class="register-field">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+
+                <div class="register-field">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="register-field">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                        minlength="8"
+                    >
+                </div>
+
+                <button type="submit" class="register-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="register-login">
+                Already have an account?
+                <a href="/login">Sign In</a>
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

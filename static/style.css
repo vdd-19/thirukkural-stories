@@ -1,0 +1,1876 @@
+
+:root {
+    --bg: #f8f5ee;
+    --surface: #fffdf8;
+    --primary: #493326;
+    --primary-light: #654936;
+    --gold: #b28a4b;
+    --text: #302820;
+    --muted: #817568;
+    --border: #e7ded0;
+    --shadow: 0 8px 30px rgba(62, 43, 29, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "DM Sans", sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Navigation */
+
+/* ===== NAVBAR DESIGN ===== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding: 16px 6%;
+    background: var(--primary);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Website Logo */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: white;
+    text-decoration: none;
+    flex-shrink: 0;
+    line-height: 1.2;
+}
+
+.logo-tamil {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo-english {
+    font-family: "Playfair Display", serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    opacity: 0.85;
+}
+
+/* Navigation Links */
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 22px;
+}
+
+.navbar nav a {
+    color: #f5eadd;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.navbar nav a:hover {
+    color: #e4bd78;
+}
+
+/* User Account */
+
+.nav-user {
+    font-size: 13px;
+    color: #e4bd78;
+    white-space: nowrap;
+}
+
+.nav-account {
+    border: 1px solid var(--gold);
+    padding: 8px 15px;
+    border-radius: 6px;
+}
+
+/* Register Button */
+
+.navbar nav .nav-register {
+    background: var(--gold);
+    color: var(--primary);
+    padding: 9px 17px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.navbar nav .nav-register:hover {
+    background: #f0d39b;
+    color: var(--primary);
+}
+
+/* Tablet and Mobile */
+
+@media (max-width: 900px) {
+    .navbar {
+        flex-direction: column;
+        gap: 16px;
+        padding: 18px 4%;
+    }
+
+    .navbar nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+
+/* Hero */
+
+.hero {
+    min-height: 570px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(120deg, #f8f5ee, #eee3d2);
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.hero-content h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(40px, 5vw, 65px);
+    line-height: 1.2;
+    color: var(--primary);
+    margin: 20px 0;
+}
+
+.hero-content p {
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero-tag {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-secondary {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: var(--primary-light);
+}
+
+.btn-secondary:hover {
+    background: #eee3d2;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 40px;
+}
+
+.hero-stats div {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-stats strong {
+    color: var(--primary);
+    font-size: 23px;
+}
+
+.hero-stats span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.hero-image-placeholder {
+    width: 330px;
+    height: 330px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d7c29e;
+    border-radius: 50%;
+    background: #eadcc5;
+    color: var(--primary);
+    font-family: "Noto Serif Tamil", serif;
+    font-size: 55px;
+    box-shadow: 0 20px 50px rgba(73, 51, 38, 0.12);
+}
+
+/* Common sections */
+
+.intro-section,
+.explore-section,
+.author-section,
+.about-section,
+.story-promo,
+.account-section {
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.section-tag {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.intro-section h2,
+.explore-section h2,
+.author-section h2,
+.about-section h2,
+.story-promo h2,
+.account-section h2 {
+    font-family: "Playfair Display", serif;
+    color: var(--primary);
+    font-size: 34px;
+    margin: 12px 0 20px;
+}
+
+.intro-section p,
+.story-promo p,
+.account-section p {
+    max-width: 750px;
+    margin: auto;
+    color: var(--muted);
+}
+
+/* Explore */
+
+.explore-section {
+    background: #efe7da;
+}
+
+.division-cards,
+.about-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 40px auto;
+    max-width: 1000px;
+}
+
+.division-card,
+.about-cards > div {
+    background: var(--surface);
+    padding: 30px 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.division-card h3,
+.about-cards h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.division-card p,
+.about-cards p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Kural explorer */
+
+.kural-explorer {
+    max-width: 850px;
+    margin: 55px auto 0;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.kural-explorer h3 {
+    color: var(--primary);
+    margin-bottom: 18px;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+input,
+select {
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--gold);
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--primary-light);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Kural and story results */
+
+#result,
+#storySection {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+#result h2,
+#storyResult h2 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+#result h3 {
+    font-family: "Noto Serif Tamil", serif;
+    color: var(--primary-light);
+    font-size: 22px;
+    line-height: 2;
+    margin: 15px 0;
+}
+
+#result p {
+    color: var(--muted);
+    margin: 10px 0;
+}
+
+#storySection label {
+    display: inline-block;
+    color: var(--primary);
+    font-weight: bold;
+    margin: 10px;
+}
+
+#storyResult {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.generated-story {
+    background: #fbf7ef;
+    padding: 25px;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    line-height: 2;
+    font-size: 16px;
+}
+
+/* Thiruvalluvar */
+
+/* ===== THIRUVALLUVAR SECTION ===== */
+
+.author-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+    padding: 80px 8%;
+    text-align: left;
+}
+
+.author-content {
+    flex: 1;
+    max-width: 650px;
+    min-width: 0;
+}
+
+.author-content p {
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.8;
+}
+
+.author-visual {
+    flex: 0 0 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.author-symbol {
+    width: 230px;
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 50%;
+    background: #eadcc5;
+    color: var(--primary);
+    font-family: "Noto Serif Tamil", serif;
+    font-size: 30px;
+    line-height: 1.5;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 768px) {
+    .author-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+        padding: 55px 6%;
+    }
+
+    .author-content {
+        max-width: 100%;
+    }
+
+    .author-visual {
+        flex: none;
+    }
+
+    .author-symbol {
+        width: 190px;
+        height: 190px;
+        font-size: 25px;
+    }
+}
+
+
+/* About */
+
+.about-section {
+    background: #efe7da;
+}
+
+.about-cards {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* Story promotion */
+
+.story-promo {
+    background: var(--primary);
+    color: white;
+}
+
+.story-promo h2 {
+    color: white;
+}
+
+.story-promo p {
+    color: #e5d5bd;
+    margin-bottom: 25px;
+}
+
+/* Account */
+
+.account-section {
+    background: var(--surface);
+}
+
+/* Footer */
+
+footer {
+    background: #30231c;
+    color: #f5eadd;
+    text-align: center;
+    padding: 35px 7%;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 15px 0;
+}
+
+.footer-links a {
+    color: #e5d5bd;
+    font-size: 14px;
+}
+
+.copyright {
+    color: #bcae9e;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 7%;
+    }
+
+    .hero-buttons,
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .hero-image-placeholder {
+        width: 230px;
+        height: 230px;
+        font-size: 40px;
+    }
+
+    .division-cards,
+    .about-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .author-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .intro-section,
+    .explore-section,
+    .author-section,
+    .about-section,
+    .story-promo,
+    .account-section {
+        padding: 60px 6%;
+    }
+
+    .kural-explorer {
+        padding: 22px;
+    }
+
+    input,
+    select {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+}
+
+/* Chapter browser */
+
+.chapter-browser {
+    max-width: 1100px;
+    margin: 60px auto 20px;
+    text-align: center;
+}
+
+.chapter-browser h3 {
+    color: var(--primary);
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.chapter-browser > p {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.chapter-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    text-align: center;
+}
+
+.chapter-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 12px;
+    box-shadow: var(--shadow);
+}
+
+.chapter-card span {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.chapter-card h4 {
+    color: var(--primary);
+    font-family: "Noto Serif Tamil", serif;
+    font-size: 17px;
+    margin: 12px 0;
+}
+
+.chapter-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .chapter-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 450px) {
+    .chapter-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Individual Kural cards */
+
+.chapter-kural {
+    background: #fbf7ef;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin: 18px 0;
+    text-align: left;
+}
+
+.chapter-kural h3 {
+    color: var(--gold);
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.chapter-kural h4 {
+    color: var(--primary);
+    font-family: "Noto Serif Tamil", serif;
+    font-size: 19px;
+    line-height: 2;
+    margin-bottom: 12px;
+}
+
+.chapter-kural p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.chapter-kural button {
+    padding: 9px 18px;
+    font-size: 13px;
+}
+
+
+/* Interactive division cards */
+
+.division-card {
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.division-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.division-card.active-division {
+    border: 2px solid var(--gold);
+    background: #f8f0e2;
+}
+
+/* Chapter search */
+
+.chapter-search {
+    margin: 25px auto;
+    max-width: 500px;
+}
+
+.chapter-search input {
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: 30px;
+    background: var(--surface);
+}
+
+/* Minimal Saved Story Cards */
+
+.saved-story-card {
+    background: #fffdf8;
+    border: 1px solid #e5ddd1;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 15px 0;
+    text-align: left;
+}
+
+.saved-story-card summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.saved-story-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.saved-story-info h3 {
+    margin: 0 0 8px;
+    color: #543b2a;
+}
+
+.saved-story-info p {
+    margin: 6px 0;
+    color: #777;
+}
+
+.story-preview {
+    color: #444 !important;
+    line-height: 1.6;
+}
+
+.saved-story-content {
+    border-top: 1px solid #e5ddd1;
+    margin-top: 15px;
+    padding-top: 15px;
+    line-height: 1.8;
+}
+
+.saved-story-content button {
+    background: #543b2a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.saved-story-content button:hover {
+    background: #76563d;
+}
+
+
+/* ===== My Library Design ===== */
+
+.library-page {
+    background: #f8f5ed;
+    color: #3d3028;
+}
+
+.library-page header {
+    background: #543b2a;
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.library-container {
+    max-width: 950px;
+    width: 90%;
+    margin: 35px auto;
+}
+
+.library-container h2 {
+    color: #543b2a;
+    margin: 35px 0 20px;
+}
+
+.library-container .chapter-kural {
+    background: #fffdf8;
+    border: 1px solid #e5ddd1;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+/* Saved story cards */
+
+.library-container .saved-story-card {
+    background: #fffdf8;
+    border: 1px solid #e5ddd1;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    text-align: left;
+    transition: box-shadow 0.2s ease;
+}
+
+.library-container .saved-story-card:hover {
+    box-shadow: 0 4px 14px rgba(84, 59, 42, 0.08);
+}
+
+.library-container .saved-story-card summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.library-container .saved-story-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.library-container .saved-story-info h3 {
+    color: #543b2a;
+    margin: 0 0 8px;
+}
+
+.library-container .story-preview {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    line-height: 1.6;
+    color: #665b52 !important;
+}
+
+.library-container .saved-story-content {
+    border-top: 1px solid #e5ddd1;
+    margin-top: 16px;
+    padding-top: 16px;
+    line-height: 1.8;
+}
+
+.library-container button {
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 17px;
+    background: #543b2a;
+    color: white;
+}
+
+.library-container button:hover {
+    background: #76563d;
+}
+
+
+/* ===== REGISTER PAGE ===== */
+
+.register-page {
+    min-height: 100vh;
+    background: #f5efe4;
+    color: #543b2a;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+
+.register-page .register-header {
+    background: #543b2a;
+    color: #fff8eb;
+    text-align: center;
+    padding: 22px 15px;
+}
+
+.register-header h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+    margin: 0;
+}
+
+.register-header p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin: 6px 0 0;
+}
+
+/* Main layout */
+
+.register-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 20px;
+}
+
+/* Registration card */
+
+.register-card {
+    width: 100%;
+    max-width: 460px;
+    box-sizing: border-box;
+    padding: 42px;
+    background: #fffdf8;
+    border: 1px solid #e5d8c5;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(84, 59, 42, 0.09);
+}
+
+.register-eyebrow {
+    display: block;
+    color: #a87936;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.register-card h2 {
+    color: #543b2a;
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    text-align: center;
+    margin: 14px 0;
+}
+
+.register-description {
+    color: #827466;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+/* Form fields */
+
+.register-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 19px;
+}
+
+.register-field label {
+    color: #543b2a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.register-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #dfd2c0;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 14px;
+    outline: none;
+}
+
+.register-field input:focus {
+    border-color: #a87936;
+    box-shadow: 0 0 0 3px rgba(168, 121, 54, 0.12);
+}
+
+/* Submit button */
+
+.register-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #543b2a;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.register-button:hover {
+    background: #76563d;
+}
+
+/* Sign in link */
+
+.register-login {
+    text-align: center;
+    color: #827466;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.register-login a {
+    color: #a87936;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-login a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+    .register-card {
+        padding: 28px 22px;
+    }
+
+    .register-card h2 {
+        font-size: 25px;
+    }
+}
+
+
+/* ===== LOGIN PAGE ===== */
+
+.login-page {
+    min-height: 100vh;
+    background: #f5efe4;
+    color: #543b2a;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+
+.login-page .login-header {
+    background: #543b2a;
+    color: #fff8eb;
+    text-align: center;
+    padding: 22px 15px;
+}
+
+.login-header h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+    margin: 0;
+}
+
+.login-header p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin: 6px 0 0;
+}
+
+/* Main layout */
+
+.login-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 20px;
+}
+
+/* Login card */
+
+.login-card {
+    width: 100%;
+    max-width: 460px;
+    box-sizing: border-box;
+    padding: 42px;
+    background: #fffdf8;
+    border: 1px solid #e5d8c5;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(84, 59, 42, 0.09);
+}
+
+.login-eyebrow {
+    display: block;
+    color: #a87936;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.login-card h2 {
+    color: #543b2a;
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    text-align: center;
+    margin: 14px 0;
+}
+
+.login-description {
+    color: #827466;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+/* Form fields */
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 19px;
+}
+
+.login-field label {
+    color: #543b2a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #dfd2c0;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 14px;
+    outline: none;
+}
+
+.login-field input:focus {
+    border-color: #a87936;
+    box-shadow: 0 0 0 3px rgba(168, 121, 54, 0.12);
+}
+
+/* Sign In button */
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #543b2a;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.login-button:hover {
+    background: #76563d;
+}
+
+/* Register link */
+
+.login-register {
+    text-align: center;
+    color: #827466;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.login-register a {
+    color: #a87936;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-register a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+    .login-card {
+        padding: 28px 22px;
+    }
+
+    .login-card h2 {
+        font-size: 24px;
+    }
+}
+
+
+/* ===== AI STORY PROMOTION SECTION ===== */
+
+.story-promo-section {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 85px 20px;
+    background: #f8f3e9;
+    text-align: center;
+}
+
+.story-promo-section .eyebrow {
+    display: block;
+    color: #a87936;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.story-promo-section h2 {
+    color: #543b2a;
+    font-family: "Playfair Display", serif;
+    font-size: 38px;
+    margin: 0 0 18px;
+}
+
+.story-promo-section p {
+    max-width: 620px;
+    margin: 0 auto 28px;
+    color: #827466;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.story-promo-section .primary-btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #543b2a;
+    color: #fff8eb;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.story-promo-section .primary-btn:hover {
+    background: #76563d;
+}
+
+@media (max-width: 600px) {
+    .story-promo-section {
+        padding: 60px 22px;
+    }
+
+    .story-promo-section h2 {
+        font-size: 29px;
+    }
+
+    .story-promo-section p {
+        font-size: 14px;
+    }
+}
+
+
+/* Developer Profile in Footer */
+
+.developer-credit {
+    margin-top: 30px;
+}
+
+.developer-credit p {
+    color: #d7c3aa;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.developer-credit h3 {
+    color: #e4bd78;
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    margin: 8px 0;
+}
+
+.developer-credit span {
+    color: #d7c3aa;
+    font-size: 13px;
+}
+
+.developer-credit .tech-stack {
+    color: #b9a58e;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.developer-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 18px;
+}
+
+.developer-links a {
+    color: #e4bd78;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.developer-links a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+footer .copyright {
+    margin-top: 28px;
+    color: #8d4b00;
+    font-size: 12px;
+}
+
+
+/* ===== PROFESSIONAL WEBSITE FOOTER ===== */
+
+footer.site-footer {
+    width: 100%;
+    box-sizing: border-box;
+    background: #302118;
+    color: #f5eadd;
+    text-align: center;
+    padding: 45px 20px 25px;
+    margin: 0;
+}
+
+.site-footer h2 {
+    color: #f5eadd;
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    margin: 0 0 12px;
+}
+
+.site-footer > p {
+    color: #d7c3aa;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.site-footer .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin: 25px 0;
+}
+
+.site-footer .footer-links a {
+    color: #e4bd78;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.site-footer .footer-links a:hover {
+    color: #ffffff;
+}
+
+/* Developer information */
+
+.site-footer .developer-credit {
+    margin: 30px auto 0;
+    text-align: center;
+}
+
+.site-footer .developer-credit p {
+    color: #d7c3aa;
+    font-size: 13px;
+}
+
+.site-footer .developer-credit h3 {
+    color: #e4bd78;
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.site-footer .developer-credit span {
+    color: #d7c3aa;
+    font-size: 13px;
+}
+
+.site-footer .developer-credit .tech-stack {
+    color: #b9a58e;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.site-footer .developer-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 18px;
+}
+
+.site-footer .developer-links a {
+    color: #e4bd78;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.site-footer .developer-links a:hover {
+    color: #ffffff;
+}
+
+.site-footer .copyright {
+    color: #a99580;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    footer.site-footer {
+        padding: 35px 18px 22px;
+    }
+
+    .site-footer h2 {
+        font-size: 24px;
+    }
+
+    .site-footer .footer-links {
+        gap: 18px;
+    }
+}
+
+
+/* Fix unwanted white space on the right */
+
+html,
+body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.navbar,
+footer.site-footer {
+    width: 100%;
+    max-width: 100%;
+}
+
+
+/* Fix Tamil text overflowing in hero decoration */
+
+.hero-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.hero-image-placeholder span {
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.5;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+.hero-image-placeholder p {
+    font-size: clamp(22px, 2.5vw, 32px);
+    line-height: 1.5;
+    max-width: 100%;
+    margin: 8px 0 0;
+    overflow-wrap: break-word;
+}
+
+
+/* Registration form error message */
+
+.form-error {
+    background: #fff0ed;
+    color: #a33b2b;
+    border: 1px solid #e8b9ae;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin: 15px 0 20px;
+    font-size: 14px;
+    text-align: left;
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   CHAPTER PAGE DESIGN
+===================================== */
+
+.chapter-page-body {
+    background: #f8f5ed;
+    color: #3f2b20;
+    min-height: 100vh;
+}
+
+/* Main layout */
+
+.chapter-page-body .chapter-page {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 30px 6% 80px;
+}
+
+/* Back navigation */
+
+.chapter-page-body .back-button {
+    display: inline-block;
+    color: #795b43;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 25px;
+    transition: color 0.3s ease;
+}
+
+.chapter-page-body .back-button:hover {
+    color: #b18b50;
+}
+
+/* Chapter heading */
+
+.chapter-heading {
+    text-align: center;
+    padding: 45px 20px 55px;
+    margin-bottom: 35px;
+    background: linear-gradient(135deg, #efe5d3, #f8f2e7);
+    border: 1px solid #e6d8c2;
+    border-radius: 18px;
+}
+
+.chapter-eyebrow {
+    display: block;
+    color: #a17b43;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.chapter-heading h1 {
+    color: #452f22;
+    font-family: "Noto Serif Tamil", serif;
+    font-size: 36px;
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.chapter-heading p {
+    color: #806d5d;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Kural cards layout */
+
+#chapterKuralList {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+}
+
+.chapter-kural {
+    background: #fffdf8;
+    border: 1px solid #e8dfd1;
+    border-radius: 16px;
+    padding: 30px 32px;
+    box-shadow: 0 5px 18px rgba(65, 43, 28, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.chapter-kural:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(65, 43, 28, 0.09);
+}
+
+.kural-number {
+    display: inline-block;
+    color: #a17b43;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 17px;
+}
+
+.chapter-kural h3 {
+    color: #422e22;
+    font-family: "Noto Serif Tamil", serif;
+    font-size: 21px;
+    line-height: 1.9;
+    font-weight: 600;
+    margin: 0 0 18px;
+}
+
+.kural-translation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #766b60;
+    font-size: 14px;
+    line-height: 1.8;
+    border-left: 3px solid #c5a36d;
+    padding-left: 14px;
+    margin: 0 0 22px;
+}
+
+.kural-translation b {
+    color: #9a7747;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Kural buttons */
+
+.kural-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.kural-actions button,
+.chapter-generate-button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.kural-story-button,
+.chapter-generate-button {
+    background: #493126;
+    color: #fffaf1;
+}
+
+.kural-story-button:hover,
+.chapter-generate-button:hover {
+    background: #76533a;
+    transform: translateY(-2px);
+}
+
+.kural-favorite-button {
+    background: #f2eadc;
+    color: #67472e;
+    border: 1px solid #dfceb2 !important;
+}
+
+.kural-favorite-button:hover {
+    background: #e8d9c1;
+}
+
+.kural-login-link {
+    color: #9b7542;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kural-login-link:hover {
+    text-decoration: underline;
+}
+
+/* Story generator section */
+
+.chapter-story-section {
+    max-width: 720px;
+    margin: 65px auto 0;
+    padding: 40px;
+    background: #fffdf8;
+    border: 1px solid #e6dac8;
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(65, 43, 28, 0.07);
+}
+
+.chapter-story-section h2 {
+    color: #493126;
+    font-size: 27px;
+    margin: 0 0 12px;
+}
+
+.story-section-description {
+    color: #807365;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.story-form-group {
+    margin-bottom: 22px;
+}
+
+.story-form-group label {
+    display: block;
+    color: #594331;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.story-form-group select {
+    width: 100%;
+    padding: 13px 14px;
+    background: #faf7f0;
+    color: #493126;
+    border: 1px solid #dfd3c1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.story-form-group select:focus {
+    border-color: #a17b43;
+    box-shadow: 0 0 0 3px rgba(161, 123, 67, 0.12);
+}
+
+.chapter-generate-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 14px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+
+    .chapter-page-body .chapter-page {
+        padding: 22px 5% 55px;
+    }
+
+    .chapter-heading {
+        padding: 35px 15px;
+    }
+
+    .chapter-heading h1 {
+        font-size: 27px;
+    }
+
+    .chapter-kural {
+        padding: 23px 20px;
+    }
+
+    .chapter-kural h3 {
+        font-size: 18px;
+        line-height: 1.9;
+    }
+
+    .chapter-story-section {
+        padding: 27px 20px;
+        margin-top: 45px;
+    }
+
+    .chapter-story-section h2 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .kural-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .kural-actions button {
+        width: 100%;
+    }
+
+    .chapter-heading h1 {
+        font-size: 24px;
+    }
+}
+
+
+/* Favorite status in Kural search results */
+
+.favorite-status-container {
+    margin-top: 22px;
+}
+
+.favorite-status {
+    padding: 11px 20px;
+    border: 1px solid #dfceb2;
+    border-radius: 8px;
+    background: #f2eadc;
+    color: #67472e;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.favorite-status:hover {
+    background: #e8d9c1;
+}
+
+.favorite-status.saved {
+    background: #f4ead8;
+    border-color: #c5a36d;
+    color: #8a6230;
+    cursor: default;
+    opacity: 1;
+}
+
+
+.kural-favorite-button.saved {
+    background: #f4ead8;
+    color: #9a713a;
+    border: 1px solid #c5a36d !important;
+    cursor: default;
+    opacity: 1;
+}
